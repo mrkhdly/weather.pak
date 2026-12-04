@@ -165,7 +165,8 @@ get_bg_color() {
         "light snow, freezing fog"|\
         "ice crystals"|"ice pellets"|"light snow shower, parftial fog"|"light snow, parftial fog"|"patchy light snow"|\
         "light snow grains"|"patchy snow nearby"|\
-        "moderate or heavy sleet"|"freezing drizzle"|"heavy freezing drizzle")
+        "moderate or heavy sleet"|"moderate or heavy sleet showers"|"moderate or heavy freezing rain"|\
+        "freezing drizzle"|"heavy freezing drizzle"|"patchy freezing drizzle nearby")
             echo "#9eb5ba" ;;
         "moderate snow"|"snow"|"snow, mist"|"low drifting snow"|\
         "snow shower")
@@ -276,6 +277,9 @@ get_bg_color() {
         "thunderstorm, squalls, heavy dust storm, heavy rain with thunderstorm"|\
         "thunderstorm, widespread dust")
             echo "#4a148c" ;;
+        # wttr.in fetch failure (not a real condition) — falls back to black
+        "weather data source not available")
+            echo "#000000" ;;
         *)
             echo "#000000" ;;
     esac
